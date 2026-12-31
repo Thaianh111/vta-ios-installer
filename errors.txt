@@ -1,0 +1,21 @@
+    STEP Đang kết nối 127.0.0.1…
+
+CoreTest > iphoneGia_saiMatKhau FAILED
+    java.lang.AssertionError at CoreTest.kt:147
+
+CoreTest > ipaHongBaoLoi PASSED
+
+CoreTest > iphoneGia_caiThanhCong STANDARD_OUT
+--
+11 tests completed, 1 failed
+
+> Task :app:testDebugUnitTest FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798690934039.json
+
+FAILURE: Build failed with an exception.
+
+--
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 7s
+23 actionable tasks: 23 executed

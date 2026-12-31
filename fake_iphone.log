@@ -1,0 +1,139 @@
+AUTH root OK
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; echo VTA_BEGIN
+echo "UID=$(id -u)"
+echo "SWVERS=$(sw_vers -productVersion 2>/dev/null)"
+echo "SYSCTL=$(sysctl -n kern.osproductversion 2>/dev/null)"
+if [ -d /var/jb ]; then echo ROOTLESS=1; else echo ROOTLESS=0; fi
+for p in "$(command -v appinst 2>/dev/null)" /var/jb/usr/bin/appinst /usr/bin/appinst /usr/local/bin/appinst; do
+  if [ -n "$p" ] && [ -x "$p" ]; then echo "APPINST=$p"; break; fi
+done
+for p in /var/containers/Bundle/Application/*/TrollStore.app/trollstorehelper; do
+  if [ -f "$p" ]; then echo "TROLL=$p"; break; fi
+done
+echo VTA_PLIST_BEGIN
+cat /System/Library/CoreServices/SystemVersion.plist 2>/dev/null
+echo
+echo VTA_PLIST_END
+EXIT 0
+EXEC mkdir -p '/var/mobile/Documents/VTAInstaller'
+EXIT 0
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sh -c ''\''/usr/local/bin/appinst'\'' '\''/var/mobile/Documents/VTAInstaller/vta_1.ipa'\'''
+EXIT 0
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sh -c 'rm -f '\''/var/mobile/Documents/VTAInstaller/vta_1.ipa'\'''
+EXIT 0
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sh -c ''\''/usr/local/bin/appinst'\'' '\''/var/mobile/Documents/VTAInstaller/vta_1.ipa'\'''
+EXIT 1
+AUTH root OK
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; echo VTA_BEGIN
+echo "UID=$(id -u)"
+echo "SWVERS=$(sw_vers -productVersion 2>/dev/null)"
+echo "SYSCTL=$(sysctl -n kern.osproductversion 2>/dev/null)"
+if [ -d /var/jb ]; then echo ROOTLESS=1; else echo ROOTLESS=0; fi
+for p in "$(command -v appinst 2>/dev/null)" /var/jb/usr/bin/appinst /usr/bin/appinst /usr/local/bin/appinst; do
+  if [ -n "$p" ] && [ -x "$p" ]; then echo "APPINST=$p"; break; fi
+done
+for p in /var/containers/Bundle/Application/*/TrollStore.app/trollstorehelper; do
+  if [ -f "$p" ]; then echo "TROLL=$p"; break; fi
+done
+echo VTA_PLIST_BEGIN
+cat /System/Library/CoreServices/SystemVersion.plist 2>/dev/null
+echo
+echo VTA_PLIST_END
+EXIT 0
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sudo -S -p '' sh -c 'export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; echo VTA_BEGIN
+echo "UID=$(id -u)"
+echo "SWVERS=$(sw_vers -productVersion 2>/dev/null)"
+echo "SYSCTL=$(sysctl -n kern.osproductversion 2>/dev/null)"
+if [ -d /var/jb ]; then echo ROOTLESS=1; else echo ROOTLESS=0; fi
+for p in "$(command -v appinst 2>/dev/null)" /var/jb/usr/bin/appinst /usr/bin/appinst /usr/local/bin/appinst; do
+  if [ -n "$p" ] && [ -x "$p" ]; then echo "APPINST=$p"; break; fi
+done
+for p in /var/containers/Bundle/Application/*/TrollStore.app/trollstorehelper; do
+  if [ -f "$p" ]; then echo "TROLL=$p"; break; fi
+done
+echo VTA_PLIST_BEGIN
+cat /System/Library/CoreServices/SystemVersion.plist 2>/dev/null
+echo
+echo VTA_PLIST_END'
+EXIT 0
+AUTH root FAIL
+AUTH root FAIL
+AUTH root FAIL
+AUTH root OK
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; echo VTA_BEGIN
+echo "UID=$(id -u)"
+echo "SWVERS=$(sw_vers -productVersion 2>/dev/null)"
+echo "SYSCTL=$(sysctl -n kern.osproductversion 2>/dev/null)"
+if [ -d /var/jb ]; then echo ROOTLESS=1; else echo ROOTLESS=0; fi
+for p in "$(command -v appinst 2>/dev/null)" /var/jb/usr/bin/appinst /usr/bin/appinst /usr/local/bin/appinst; do
+  if [ -n "$p" ] && [ -x "$p" ]; then echo "APPINST=$p"; break; fi
+done
+for p in /var/containers/Bundle/Application/*/TrollStore.app/trollstorehelper; do
+  if [ -f "$p" ]; then echo "TROLL=$p"; break; fi
+done
+echo VTA_PLIST_BEGIN
+cat /System/Library/CoreServices/SystemVersion.plist 2>/dev/null
+echo
+echo VTA_PLIST_END
+EXIT 0
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sudo -S -p '' sh -c 'export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; echo VTA_BEGIN
+echo "UID=$(id -u)"
+echo "SWVERS=$(sw_vers -productVersion 2>/dev/null)"
+echo "SYSCTL=$(sysctl -n kern.osproductversion 2>/dev/null)"
+if [ -d /var/jb ]; then echo ROOTLESS=1; else echo ROOTLESS=0; fi
+for p in "$(command -v appinst 2>/dev/null)" /var/jb/usr/bin/appinst /usr/bin/appinst /usr/local/bin/appinst; do
+  if [ -n "$p" ] && [ -x "$p" ]; then echo "APPINST=$p"; break; fi
+done
+for p in /var/containers/Bundle/Application/*/TrollStore.app/trollstorehelper; do
+  if [ -f "$p" ]; then echo "TROLL=$p"; break; fi
+done
+echo VTA_PLIST_BEGIN
+cat /System/Library/CoreServices/SystemVersion.plist 2>/dev/null
+echo
+echo VTA_PLIST_END'
+EXIT 0
+EXEC mkdir -p '/var/mobile/Documents/VTAInstaller'
+EXIT 0
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sh -c ''\''/usr/local/bin/appinst'\'' '\''/var/mobile/Documents/VTAInstaller/vta_1798690995716.ipa'\'''
+EXIT 0
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sh -c 'rm -f '\''/var/mobile/Documents/VTAInstaller/vta_1798690995716.ipa'\'''
+EXIT 0
+AUTH root OK
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; echo VTA_BEGIN
+echo "UID=$(id -u)"
+echo "SWVERS=$(sw_vers -productVersion 2>/dev/null)"
+echo "SYSCTL=$(sysctl -n kern.osproductversion 2>/dev/null)"
+if [ -d /var/jb ]; then echo ROOTLESS=1; else echo ROOTLESS=0; fi
+for p in "$(command -v appinst 2>/dev/null)" /var/jb/usr/bin/appinst /usr/bin/appinst /usr/local/bin/appinst; do
+  if [ -n "$p" ] && [ -x "$p" ]; then echo "APPINST=$p"; break; fi
+done
+for p in /var/containers/Bundle/Application/*/TrollStore.app/trollstorehelper; do
+  if [ -f "$p" ]; then echo "TROLL=$p"; break; fi
+done
+echo VTA_PLIST_BEGIN
+cat /System/Library/CoreServices/SystemVersion.plist 2>/dev/null
+echo
+echo VTA_PLIST_END
+EXIT 0
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sudo -S -p '' sh -c 'export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; echo VTA_BEGIN
+echo "UID=$(id -u)"
+echo "SWVERS=$(sw_vers -productVersion 2>/dev/null)"
+echo "SYSCTL=$(sysctl -n kern.osproductversion 2>/dev/null)"
+if [ -d /var/jb ]; then echo ROOTLESS=1; else echo ROOTLESS=0; fi
+for p in "$(command -v appinst 2>/dev/null)" /var/jb/usr/bin/appinst /usr/bin/appinst /usr/local/bin/appinst; do
+  if [ -n "$p" ] && [ -x "$p" ]; then echo "APPINST=$p"; break; fi
+done
+for p in /var/containers/Bundle/Application/*/TrollStore.app/trollstorehelper; do
+  if [ -f "$p" ]; then echo "TROLL=$p"; break; fi
+done
+echo VTA_PLIST_BEGIN
+cat /System/Library/CoreServices/SystemVersion.plist 2>/dev/null
+echo
+echo VTA_PLIST_END'
+EXIT 0
+EXEC mkdir -p '/var/mobile/Documents/VTAInstaller'
+EXIT 0
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sh -c ''\''/usr/local/bin/appinst'\'' '\''/var/mobile/Documents/VTAInstaller/vta_1798690996310.ipa'\'''
+EXIT 1
+EXEC export PATH=/var/jb/usr/local/bin:/var/jb/usr/bin:/var/jb/bin:/var/jb/usr/sbin:/var/jb/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH; sh -c 'rm -f '\''/var/mobile/Documents/VTAInstaller/vta_1798690996310.ipa'\'''
+EXIT 0

@@ -1,0 +1,112 @@
+
+Welcome to Gradle 8.9!
+
+Here are the highlights of this release:
+ - Enhanced Error and Warning Messages
+ - IDE Integration Improvements
+ - Daemon JVM Information
+
+For more details see https://docs.gradle.org/8.9/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:processDebugJavaRes
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+
+> Task :app:testDebugUnitTest
+
+CoreTest > docThongTinIpa PASSED
+
+CoreTest > iphoneGia_kiemTraKetNoi PASSED
+
+CoreTest > phatHienIpaMaHoa PASSED
+
+CoreTest > phanTichKetQuaDo PASSED
+
+CoreTest > iphoneGia_saiMatKhau STANDARD_OUT
+    STEP Đang kết nối 127.0.0.1…
+
+CoreTest > iphoneGia_saiMatKhau FAILED
+    java.lang.AssertionError at CoreTest.kt:147
+
+CoreTest > ipaHongBaoLoi PASSED
+
+CoreTest > iphoneGia_caiThanhCong STANDARD_OUT
+    STEP Đang kết nối 127.0.0.1…
+    LOG  Đã kết nối SSH với root@127.0.0.1:2222
+    STEP Đang kiểm tra iPhone…
+    LOG  iOS 16.6 • jailbreak rootful • công cụ: appinst
+    STEP Đang gửi IPA sang iPhone…
+    LOG  Đã gửi 0 KB tới /var/mobile/Documents/VTAInstaller/vta_1798690995716.ipa
+    STEP Đang cài bằng appinst…
+    LOG  Kết quả cài (mã 0):
+    appinst: Installing /var/mobile/Documents/VTAInstaller/vta_1798690995716.ipa
+    appinst: Successfully installed
+    STEP Đang dọn file tạm…
+
+CoreTest > iphoneGia_caiThanhCong PASSED
+
+CoreTest > lenhSudoAnToan PASSED
+
+CoreTest > iphoneGia_ipaHongBiTuChoi STANDARD_OUT
+    STEP Đang kết nối 127.0.0.1…
+    LOG  Đã kết nối SSH với root@127.0.0.1:2222
+    STEP Đang kiểm tra iPhone…
+    LOG  iOS 16.6 • jailbreak rootful • công cụ: appinst
+    STEP Đang gửi IPA sang iPhone…
+    LOG  Đã gửi 0 KB tới /var/mobile/Documents/VTAInstaller/vta_1798690996310.ipa
+    STEP Đang cài bằng appinst…
+    LOG  Kết quả cài (mã 1):
+    appinst: Failed to install: not a valid IPA
+    STEP Đang dọn file tạm…
+
+CoreTest > iphoneGia_ipaHongBiTuChoi PASSED
+
+CoreTest > khongCoCongCuThiBaoHuongDan PASSED
+
+CoreTest > iphoneGia_saiCong STANDARD_OUT
+    STEP Đang kết nối 127.0.0.1…
+
+CoreTest > iphoneGia_saiCong PASSED
+
+11 tests completed, 1 failed
+
+> Task :app:testDebugUnitTest FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798690934039.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/vta-ios-installer/vta-ios-installer/app/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 7s
+23 actionable tasks: 23 executed

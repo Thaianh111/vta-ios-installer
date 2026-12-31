@@ -1,0 +1,67 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dựng iPhone giả
+        run: |
+          pip install asyncssh
+          bash test/setup_fake_iphone.sh
+          nohup python test/fake_iphone_ssh.py > test/fake_server.out 2>&1 &
+          sleep 4 && cat test/fake_server.out
+      - name: Chạy test (có iPhone giả)
+        env:
+          VTA_FAKE_SSH: '1'
+        run: |
+          set -o pipefail
+          gradle testDebugUnitTest --no-daemon 2>&1 | tee build.log
+      - name: Build APK
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee -a build.log
+      - name: Lấy số phiên bản
+        run: echo "VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> $GITHUB_ENV
+      - run: cp app/build/outputs/apk/release/app-release.apk VTA-iOS-Installer-v$VER.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VTA-iOS-Installer-v${{ env.VER }}
+          path: VTA-iOS-Installer-v${{ env.VER }}.apk
+      - name: Đăng lên Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VER }}
+          name: VTA iOS Installer bản ${{ env.VER }}
+          body: "Cài file IPA từ điện thoại Android sang iPhone đã jailbreak, qua Wi‑Fi. Android 8 trở lên. © Võ Thái Anh – VTA Studio"
+          files: VTA-iOS-Installer-v${{ env.VER }}.apk
+          make_latest: true
+      - name: Lỗi thì đẩy nhật ký lên nhánh build-log để sửa
+        if: failure()
+        run: |
+          [ -f build.log ] || echo "không có build.log" > build.log
+          grep -E '^e: |error:|FAILED|Exception|expected|AssertionError' -A4 -B2 build.log | head -500 > errors.txt || true
+          tail -250 build.log > tail.txt
+          cp test/fake_iphone.log fake_iphone.log 2>/dev/null || true
+          for f in app/build/test-results/testDebugUnitTest/*.xml; do [ -f "$f" ] && cat "$f"; done > test-results.txt 2>/dev/null || true
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout --orphan build-log
+          git rm -rq --cached . || true
+          git add -f errors.txt tail.txt fake_iphone.log test-results.txt 2>/dev/null || git add -f errors.txt tail.txt
+          git commit -qm "nhật ký build $GITHUB_SHA"
+          git push -f origin build-log
