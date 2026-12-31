@@ -6,6 +6,8 @@ import com.jcraft.jsch.JSch
 import com.jcraft.jsch.JSchException
 import com.jcraft.jsch.Session
 import com.jcraft.jsch.SftpProgressMonitor
+import com.jcraft.jsch.UIKeyboardInteractive
+import com.jcraft.jsch.UserInfo
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileInputStream
@@ -32,6 +34,19 @@ data class ExecResult(val exit: Int, val out: String, val err: String) {
 /** Lỗi có sẵn câu giải thích tiếng Việt để hiện thẳng cho người dùng. */
 class FriendlyException(message: String, cause: Throwable? = null) : Exception(message, cause)
 
+/** Trả lời mọi câu hỏi mật khẩu của server bằng mật khẩu người dùng đã nhập. */
+private class PasswordAnswerer(private val pw: String) : UserInfo, UIKeyboardInteractive {
+    override fun getPassphrase(): String? = null
+    override fun getPassword(): String = pw
+    override fun promptPassword(message: String?) = true
+    override fun promptPassphrase(message: String?) = false
+    override fun promptYesNo(message: String?) = true
+    override fun showMessage(message: String?) {}
+    override fun promptKeyboardInteractive(
+        destination: String?, name: String?, instruction: String?, prompt: Array<out String>?, echo: BooleanArray?,
+    ): Array<String> = Array(prompt?.size ?: 0) { pw }
+}
+
 class SshClient(private val phone: IPhone) : AutoCloseable {
     private var session: Session? = null
 
@@ -43,6 +58,8 @@ class SshClient(private val phone: IPhone) : AutoCloseable {
         s.setConfig("StrictHostKeyChecking", "no")
         s.setConfig("PreferredAuthentications", "password,keyboard-interactive")
         s.setServerAliveInterval(15000)
+        // Vì sao: vài bản OpenSSH trên iPhone hỏi mật khẩu kiểu keyboard-interactive; không trả lời thì JSch báo "Auth cancel".
+        s.userInfo = PasswordAnswerer(phone.password)
         try {
             s.connect(timeoutMs)
         } catch (e: JSchException) {
@@ -55,7 +72,8 @@ class SshClient(private val phone: IPhone) : AutoCloseable {
         val c = e.cause
         val msg = e.message ?: ""
         return when {
-            msg.contains("Auth fail", true) || msg.contains("Too many authentication", true) ->
+            msg.contains("Auth fail", true) || msg.contains("Auth cancel", true) ||
+                msg.contains("Too many authentication", true) ->
                 FriendlyException("Sai tên đăng nhập hoặc mật khẩu SSH.", e)
             c is UnknownHostException -> FriendlyException("Không hiểu địa chỉ IP \"${phone.host}\".", e)
             c is ConnectException -> FriendlyException(
